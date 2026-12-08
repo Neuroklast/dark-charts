@@ -9,6 +9,16 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      billing_customers: {
+        Row: { user_id: string; stripe_customer_id: string }
+        Insert: { user_id: string; stripe_customer_id: string }
+        Update: { stripe_customer_id?: string }
+      }
+      commercial_api_keys: {
+        Row: { id: string; user_id: string; label: string; key_hash: string; created_at: string; revoked_at: string | null }
+        Insert: { id?: string; user_id: string; label: string; key_hash: string; created_at?: string; revoked_at?: string | null }
+        Update: { label?: string; revoked_at?: string | null }
+      }
       users: {
         Row: {
           id: string

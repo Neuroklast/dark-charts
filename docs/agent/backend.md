@@ -58,3 +58,7 @@ External API calls (iTunes, Spotify, Odesli) use `withExponentialBackoff` (`src/
 ## Logging
 
 Use `logger` from `@/lib/logger`, not `console.*`. Non-fatal errors surface in the admin System/analytics views.
+
+## Optional commercial services
+
+`BILLING_ENABLED=true` activates `/api/billing/*` after applying `reset.sql` and configuring recurring Stripe price IDs and customer portal. Stripe active subscriptions are read server-side; redirects cannot grant entitlements. Commercial API keys are random, hashed, scoped to read-only v1 handlers and revocable. Legacy API access remains compatible. Never use billing state in voting, chart eligibility or aggregation. Run Stripe test-mode acceptance and a distributed quota review before launch.

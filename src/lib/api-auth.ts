@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server';
 import { ApiError } from '@/lib/errors';
+import { API_KEY_PREFIX, verifyCommercialKey } from '@/lib/billing/apiKeys';
 import { resolveAuthFromRequest } from '@/lib/auth/session';
 import { createServiceRoleSupabaseClient } from '@/lib/supabase/server';
 
@@ -71,6 +72,10 @@ export async function requireApiAccess(req: NextRequest): Promise<ApiAuthContext
     return { type: 'api_key' };
   }
 
+  if (token.startsWith(API_KEY_PREFIX)) {
+    const userId = await verifyCommercialKey(createServiceRoleSupabaseClient(), token);
+    return { type: 'api_key', userId };
+  }
   const resolved = await resolveAuthFromRequest(req);
   if (!resolved) {
     throw new ApiError(401, 'Unauthorized: Invalid or expired token');

@@ -935,3 +935,23 @@ REVOKE ALL ON FUNCTION public.cast_dj_top_ten(uuid,timestamptz,jsonb)
   FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.cast_dj_top_ten(uuid,timestamptz,jsonb)
   TO service_role;
+
+
+-- Optional commercial services, never joined to voting or ranking.
+CREATE TABLE IF NOT EXISTS public.billing_customers (
+  user_id uuid PRIMARY KEY REFERENCES public.users(id) ON DELETE CASCADE,
+  stripe_customer_id text NOT NULL UNIQUE
+);
+CREATE TABLE IF NOT EXISTS public.commercial_api_keys (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+  label text NOT NULL CHECK (char_length(label) BETWEEN 1 AND 80),
+  key_hash text NOT NULL UNIQUE,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  revoked_at timestamptz
+);
+CREATE INDEX IF NOT EXISTS commercial_api_keys_user ON public.commercial_api_keys(user_id);
+ALTER TABLE public.billing_customers ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.commercial_api_keys ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.billing_customers, public.commercial_api_keys FROM anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.billing_customers, public.commercial_api_keys TO service_role;
