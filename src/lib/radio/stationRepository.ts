@@ -227,7 +227,7 @@ export async function loadCatalogIndex(db: AppSupabaseClient): Promise<CatalogIn
 
 export async function listRadioAirplayViews(
   db: AppSupabaseClient,
-  options: { limit?: number; artistId?: string; releaseId?: string; stationId?: string } | number = 200
+  options: { limit?: number; offset?: number; from?: string; to?: string; minConfidence?: number; artistId?: string; releaseId?: string; stationId?: string } | number = 200
 ): Promise<AirplayEventView[]> {
   const opts = typeof options === 'number' ? { limit: options } : options;
   const limit = opts.limit ?? 200;
@@ -235,8 +235,11 @@ export async function listRadioAirplayViews(
     .from('airplay_events')
     .select('*')
     .eq('source', 'radio')
-    .order('observedAt', { ascending: false })
-    .limit(limit);
+    .order('observedAt', { ascending: false }).order('id', { ascending: false })
+    .range(opts.offset ?? 0, (opts.offset ?? 0) + limit - 1);
+  if (opts.from) query = query.gte('observedAt', opts.from);
+  if (opts.to) query = query.lt('observedAt', opts.to);
+  if (opts.minConfidence !== undefined) query = query.gte('confidence', opts.minConfidence);
   if (opts.artistId) query = query.eq('artistId', opts.artistId);
   if (opts.releaseId) query = query.eq('releaseId', opts.releaseId);
   if (opts.stationId) query = query.eq('sourceStationId', opts.stationId);

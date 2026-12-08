@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { ApiError, withErrorHandler } from '@/lib/errors';
 import { requireAuth } from '@/lib/api-auth';
 import { createServiceRoleSupabaseClient } from '@/lib/supabase/server';
-import { listLabelRoster } from '@/lib/api/label-roster';
+import { listOwnedAirplayArtists } from '@/lib/radio/ownedCatalog';
 import { summarizeAirplay } from '@/lib/radio/airplayQuery';
 import { getRadioMonitorSettings } from '@/lib/radio/settings';
 import { listRadioAirplayViews } from '@/lib/radio/stationRepository';
@@ -16,24 +16,8 @@ export const GET = withErrorHandler(async (req: NextRequest) => {
   const supabase = createServiceRoleSupabaseClient();
   const owned: { id: string; name: string }[] = [];
 
-  if (role === 'BAND') {
-    const { data: band, error } = await supabase
-      .from('band_profiles')
-      .select('artistId')
-      .eq('userId', userId)
-      .maybeSingle();
-    if (error) throw new ApiError(500, error.message);
-    if (band?.artistId) {
-      const { data: artist } = await supabase
-        .from('artists')
-        .select('id, name')
-        .eq('id', band.artistId)
-        .maybeSingle();
-      if (artist) owned.push(artist);
-    }
-  } else if (role === 'LABEL') {
-    const roster = await listLabelRoster(supabase, userId);
-    owned.push(...roster.map((artist) => ({ id: artist.id, name: artist.name })));
+  if (role === 'BAND' || role === 'LABEL') {
+    owned.push(...await listOwnedAirplayArtists(supabase, userId, role));
   } else {
     const artistId = req.nextUrl.searchParams.get('artistId');
     if (artistId) {
@@ -71,7 +55,7 @@ export const GET = withErrorHandler(async (req: NextRequest) => {
 
   return NextResponse.json({
     disclaimer:
-      'Publicly reachable scene radios we monitor — not a complete census of all internet radio.',
+      'Publicly reachable scene radios we monitor — not a complete census of all internet radio. Summary covers at most the latest 500 detections per artist.',
     artists: summaries,
   });
 });

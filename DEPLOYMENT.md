@@ -130,3 +130,7 @@ npm ci
 npm run build
 npm run preview
 ```
+
+## Optional commercial services
+
+Keep `BILLING_ENABLED=false` until the updated `reset.sql` has been applied, recurring Stripe price IDs configured, and the Stripe customer portal enabled and tested. `/membership` shows actual Stripe prices. Verify cancellation, failed payments, ownership, cross-account isolation and API key revocation in Stripe test mode. CSV exports are limited to owned catalog, 90 days and 10,000 rows. Existing dashboards remain free. No paid chart privileges.

@@ -213,3 +213,5 @@ scripts/                        # Import, seed, release tooling
 ## 📄 License
 
 Proprietary — All Rights Reserved. See [LICENSE](./LICENSE).
+
+Optional `/membership` offers voluntary support, owned-catalog Airplay CSV reports and dedicated revocable API credentials. Billing is disabled by default; see DEPLOYMENT.md.

@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+- Add a membership page with configured Stripe prices, subscription management and API key controls, plus bounded 1–90-day owned-catalog Airplay CSV exports. Preserve free dashboard access and label its sample limit.
+
 - Add opt-in Stripe subscription checkout and self-service billing portal, live paid entitlement checks, and revocable per-customer hashed API keys. Existing ranking and voting logic unchanged.
 
 - Add an opt-in Vercel minute-cron radio monitor pilot with bounded batches, an expiring database lease and exact reviewed HTTPS origin allowlist; keep Docker as an alternative. No ranking or billing changes.

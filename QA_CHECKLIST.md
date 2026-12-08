@@ -95,3 +95,11 @@
 - [ ] Email verification works (Resend or Supabase built-in)
 - [ ] Demo login disabled in production unless `ALLOW_DEMO_LOGIN=1`
 - [ ] `/login` offers Preview admin area; in development it lands on `/admin` and shows Radio Monitor in the sidebar; a FAN demo cookie cannot open `/admin`
+
+## Commercial services / Vercel radio pilot (pending acceptance)
+
+- [ ] Verify minute cron, overlap lease, approved origins, bounded probes, and monitoring coverage in staging.
+- [ ] Verify Stripe test-mode subscription, cancellation, past-due access denial and portal.
+- [ ] Verify exported CSV is restricted to owned artists, date range and row cap; formulas are neutralized.
+- [ ] Verify API key plaintext is shown only once and revoked/expired subscription access is denied.
+- [ ] Verify no changes to voting, trust or chart eligibility for paying users.
