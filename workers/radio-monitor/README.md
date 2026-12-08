@@ -21,7 +21,7 @@ Build image:
 docker build -f workers/radio-monitor/Dockerfile -t dark-charts-radio-monitor .
 ```
 
-Target host: a small always-on VPS (Hetzner CX22 is enough for a few hundred short metadata probes). Fly.io Machines work. Cloud Run and Vercel are the wrong runtime for this loop.
+Target host: a small always-on VPS (Hetzner CX22 is enough for a few hundred short metadata probes). Fly.io Machines work. Cloud Run and Vercel are the wrong runtime for this loop. For Vercel use the separate bounded minute-cron pilot documented in DEPLOYMENT.md; do not run both.
 
 ## Production deployment
 

@@ -49,6 +49,10 @@ async function loadFlagsAndSettings(db: AppSupabaseClient) {
 }
 
 async function main(): Promise<void> {
+  if (process.env.RADIO_MONITOR_RUNTIME === 'vercel') {
+    logger.info('Docker radio worker disabled: Vercel runtime selected');
+    return;
+  }
   const db = createWorkerDb();
   let catalogAt = 0;
   let catalog: CatalogIndex = { artists: [], releases: [] };

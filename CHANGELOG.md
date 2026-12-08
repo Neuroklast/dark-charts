@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+- Add an opt-in Vercel minute-cron radio monitor pilot with bounded batches, an expiring database lease and exact reviewed HTTPS origin allowlist; keep Docker as an alternative. No ranking or billing changes.
+
 ### Added
 - Artist-Verwaltung unter `/admin/artists`: manuelle Anlage, eigener CSV-Datei-Upload mit Vorschau und Validierung, Dublettenerkennung, Bearbeiten und sicheres Löschen. Neue Artists benötigen eine Freigabe.
 - Demo admin login on `/login` (`Preview admin area`) using `demo-admin@darkcharts.demo`. Sets `dc-demo-token` so `/admin` works without a Supabase session. Still disabled in production unless `ALLOW_DEMO_LOGIN=1`.

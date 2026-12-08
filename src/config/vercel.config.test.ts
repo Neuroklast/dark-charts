@@ -55,6 +55,13 @@ describe('vercel.json config', () => {
     }
   });
 
+  it('registers the radio monitor once per minute', () => {
+    const crons = vercelConfig['crons'] as Array<{ path: string; schedule: string }>;
+    expect(crons.filter(cron => cron.path === '/api/cron/radio-monitor')).toEqual([
+      { path: '/api/cron/radio-monitor', schedule: '* * * * *' },
+    ]);
+  });
+
   it('crons have valid "path" and "schedule" strings', () => {
     const crons = vercelConfig['crons'] as Array<Record<string, unknown>> | undefined;
     if (!crons) return;

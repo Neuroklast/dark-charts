@@ -72,7 +72,7 @@ Vercel sends `Authorization: Bearer <CRON_SECRET>` automatically.
 
 ## 6c. Radio monitor worker (optional)
 
-Metadata probes must **not** run in Vercel route handlers. Deploy `workers/radio-monitor/Dockerfile` on an always-on host (Hetzner VPS or Fly.io Machines). Cloud Run scale-to-zero is a poor fit.
+For the opt-in Vercel Pro pilot, stop Docker, set `RADIO_MONITOR_RUNTIME=vercel` and `RADIO_MONITOR_TRUSTED_ORIGINS` to a comma-separated list of operator-reviewed exact HTTPS origins. The minute cron uses existing `CRON_SECRET` and Supabase. Sampling is not complete airplay measurement; verify coverage, lease recovery and cost before enabling paid services. Alternatively deploy `workers/radio-monitor/Dockerfile` on an always-on host.
 
 ```bash
 docker build -f workers/radio-monitor/Dockerfile -t dark-charts-radio-monitor .

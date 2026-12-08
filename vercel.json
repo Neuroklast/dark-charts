@@ -29,6 +29,10 @@
   ],
   "crons": [
     {
+      "path": "/api/cron/radio-monitor",
+      "schedule": "* * * * *"
+    },
+    {
       "path": "/api/cron/streaming-snapshots",
       "schedule": "0 22 * * 0"
     },
