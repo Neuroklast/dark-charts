@@ -955,3 +955,49 @@ ALTER TABLE public.billing_customers ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.commercial_api_keys ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.billing_customers, public.commercial_api_keys FROM anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.billing_customers, public.commercial_api_keys TO service_role;
+
+
+-- Sponsorship is separate advertising, not an artist or ranking relation.
+CREATE TABLE IF NOT EXISTS public.sponsor_campaigns (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+ name text NOT NULL,
+ category text NOT NULL CHECK(category IN ('festival','venue','equipment','studio','publication','other')),
+ url text NOT NULL,
+ description text NOT NULL,
+ starts_at timestamptz NOT NULL,
+ ends_at timestamptz NOT NULL CHECK(ends_at > starts_at),
+ enabled boolean NOT NULL DEFAULT false,
+ created_by uuid REFERENCES public.users(id) ON DELETE SET NULL,
+ created_at timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE public.sponsor_campaigns ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.sponsor_campaigns FROM anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.sponsor_campaigns TO service_role;
+
+-- Cross-instance quota, keyed by customer (not IP or number of keys).
+CREATE TABLE IF NOT EXISTS public.commercial_api_quota (
+ user_id uuid PRIMARY KEY REFERENCES public.users(id) ON DELETE CASCADE,
+ window_start timestamptz NOT NULL,
+ requests integer NOT NULL CHECK(requests >= 0)
+);
+ALTER TABLE public.commercial_api_quota ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.commercial_api_quota FROM anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.commercial_api_quota TO service_role;
+CREATE OR REPLACE FUNCTION public.consume_commercial_api_quota(p_user_id uuid)
+RETURNS boolean LANGUAGE plpgsql SECURITY INVOKER SET search_path = pg_catalog, public AS $$
+DECLARE
+ v_window timestamptz := date_trunc('minute', now());
+ v_count integer;
+BEGIN
+ INSERT INTO public.commercial_api_quota AS q (user_id, window_start, requests)
+ VALUES (p_user_id, v_window, 1)
+ ON CONFLICT (user_id) DO UPDATE SET
+ window_start = EXCLUDED.window_start,
+ requests = CASE WHEN q.window_start = EXCLUDED.window_start THEN q.requests + 1 ELSE 1 END
+ WHERE q.window_start <> EXCLUDED.window_start OR q.requests < 60
+ RETURNING requests INTO v_count;
+ RETURN v_count IS NOT NULL;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.consume_commercial_api_quota(uuid) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.consume_commercial_api_quota(uuid) TO service_role;

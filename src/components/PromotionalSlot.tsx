@@ -38,7 +38,7 @@ export function PromotionalSlot({ type = 'Band of the Day', name = 'Promoted Art
         )}
 
         <div>
-          <h3 className="font-ui text-xs uppercase tracking-[0.2em] text-accent mb-1">{type}</h3>
+          <h3 className="font-ui text-xs uppercase tracking-[0.2em] text-accent mb-1">{type === 'BAND_OF_DAY' || type === 'Band of the Day' || type === 'DJ_OF_DAY' || type === 'DJ of the Day' ? t('spotlight.adLabel') : type}</h3>
           <h2 className="display-font text-3xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">{name}</h2>
           <p className="font-ui text-sm text-muted-foreground max-w-md mb-2">
             {t('spotlight.description')}

@@ -27,6 +27,7 @@ export function SiteFooter() {
             <Link href="/methodology" className="text-muted-foreground hover:text-foreground transition-colors">
               {t('footer.methodology')}
             </Link>
+            <Link href="/sponsors" className="text-muted-foreground hover:text-foreground transition-colors">Scene partners</Link>
             <Link href="/membership" className="text-muted-foreground hover:text-foreground transition-colors">Support / Data API</Link>
             <Link href="/spotlight" className="text-muted-foreground hover:text-foreground transition-colors">
               {t('footer.spotlight')}

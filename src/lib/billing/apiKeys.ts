@@ -18,6 +18,9 @@ export async function verifyCommercialKey(db: AppSupabaseClient, token: string):
   const { data: user, error: userError } = await db.from('users').select('isSuspended').eq('id', data.user_id).maybeSingle();
   if (userError) throw new Error(userError.message);
   if (!user || user.isSuspended) throw new ApiError(403, 'Account unavailable');
+  const quota = await db.rpc('consume_commercial_api_quota', { p_user_id: data.user_id });
+  if (quota.error) throw new Error(quota.error.message);
+  if (quota.data !== true) throw new ApiError(429, 'Commercial API quota exceeded');
   await requireEntitlement(db, data.user_id, 'data_api');
   return data.user_id;
 }

@@ -35,6 +35,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     items: [
       { label: 'Users', href: ROUTES.adminUsers },
       { label: 'Spotlight', href: ROUTES.adminSpotlight },
+      { label: 'Scene partners', href: '/admin/sponsors' },
       { label: 'Analytics', href: ROUTES.adminAnalytics },
       { label: 'Badges', href: ROUTES.adminBadges },
     ],

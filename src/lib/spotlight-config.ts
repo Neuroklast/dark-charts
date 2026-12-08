@@ -14,14 +14,14 @@ export const SPOTLIGHT_PRICES: Record<SpotlightSlotType, SpotlightPrice> = {
   BAND_OF_DAY: {
     amountCents: 4_900,
     currency: 'eur',
-    labelDe: 'Band des Tages',
-    labelEn: 'Band of the Day',
+    labelDe: 'Künstleranzeige',
+    labelEn: 'Artist advertisement',
   },
   DJ_OF_DAY: {
     amountCents: 3_900,
     currency: 'eur',
-    labelDe: 'DJ des Tages',
-    labelEn: 'DJ of the Day',
+    labelDe: 'DJ-Anzeige',
+    labelEn: 'DJ advertisement',
   },
 };
 

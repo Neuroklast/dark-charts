@@ -9,6 +9,16 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      sponsor_campaigns: {
+        Row: { id: string; name: string; category: string; url: string; description: string; starts_at: string; ends_at: string; enabled: boolean; created_by: string | null; created_at: string }
+        Insert: { id?: string; name: string; category: string; url: string; description: string; starts_at: string; ends_at: string; enabled?: boolean; created_by?: string | null; created_at?: string }
+        Update: { enabled?: boolean }
+      }
+      commercial_api_quota: {
+        Row: { user_id: string; window_start: string; requests: number }
+        Insert: { user_id: string; window_start: string; requests: number }
+        Update: { window_start?: string; requests?: number }
+      }
       billing_customers: {
         Row: { user_id: string; stripe_customer_id: string }
         Insert: { user_id: string; stripe_customer_id: string }
